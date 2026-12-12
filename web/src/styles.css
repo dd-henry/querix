@@ -32,8 +32,11 @@ textarea {
 }
 
 .app-shell--authenticated {
+  height: 100vh;
+  height: 100dvh;
   grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
   place-items: stretch;
+  overflow: hidden;
   padding: 0;
 }
 
@@ -43,7 +46,9 @@ textarea {
 
 .app-sidebar {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
@@ -57,15 +62,21 @@ textarea {
 }
 
 .app-sidebar__content {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  min-height: 0;
   min-width: 0;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .conversation-sidebar {
   display: grid;
+  flex: 1;
   gap: 1rem;
+  min-height: 0;
   margin-bottom: 1.5rem;
+  overflow-y: auto;
 }
 
 .conversation-sidebar__header {
@@ -255,9 +266,17 @@ textarea {
 }
 
 .authenticated-panel {
+  flex: 1;
   width: min(100%, 84rem);
+  min-height: 0;
   min-width: 0;
   margin: 0 auto;
+  overflow-y: auto;
+}
+
+.authenticated-panel--chat {
+  display: flex;
+  overflow: hidden;
 }
 
 .authenticated-panel:focus {
@@ -593,11 +612,13 @@ select:disabled {
 
 .app-main {
   display: flex;
+  height: 100vh;
+  height: 100dvh;
   min-width: 0;
-  min-height: 100vh;
+  min-height: 0;
   flex-direction: column;
   padding: 2rem clamp(1.25rem, 4vw, 4rem);
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .app-main__header {
@@ -619,7 +640,10 @@ select:disabled {
 }
 
 .app-chat {
+  display: flex;
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
   padding: 2rem 0;
 }
 
@@ -631,15 +655,20 @@ select:disabled {
 .chat-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  flex: 1;
   gap: 1.25rem;
-  min-height: 100%;
+  min-height: 0;
 }
 
 .message-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
   min-width: 0;
+  align-content: start;
   gap: 0.75rem;
+  overflow-y: auto;
 }
 
 .message-list__items {
@@ -1115,8 +1144,6 @@ select:disabled {
 }
 
 .chat-composer {
-  position: sticky;
-  bottom: 0;
   display: grid;
   gap: 0.65rem;
   padding: 1rem 0 0;
@@ -1338,7 +1365,9 @@ h1 {
     inset: 0 auto 0 0;
     z-index: 10;
     width: min(85vw, 20rem);
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     transform: translateX(-100%);
     transition: transform 160ms ease;
   }
@@ -1348,8 +1377,14 @@ h1 {
   }
 
   .app-main {
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     padding: 5rem 1.25rem 1.25rem;
+  }
+
+  .app-chat {
+    padding: 1rem 0 0;
   }
 
   .app-main__header {

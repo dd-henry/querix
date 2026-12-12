@@ -43,6 +43,7 @@ async function mockAdminApi(
   page: Page,
   title = conversation.title,
   profile = adminProfile,
+  conversations = [{ ...conversation, title }],
 ) {
   await page.route(/^https?:\/\/[^/]+\/api\//, (route) => {
     throw new Error(`Unexpected API request: ${route.request().method()} ${route.request().url()}`);
@@ -95,7 +96,7 @@ async function mockAdminApi(
           {
             key: "today",
             label: "Hoje",
-            conversations: [{ ...conversation, title }],
+            conversations,
           },
         ],
         expired_count: 0,
@@ -325,6 +326,37 @@ test("keeps the active navigation item highlighted without hover", async ({ page
   const active = nav.getByRole("button", { name: "Histórico", exact: true });
   await expect(active).toHaveAttribute("aria-current", "page");
   await expect(active).toHaveCSS("background-color", "rgb(30, 58, 95)");
+});
+
+test("keeps section navigation visible when the conversation list overflows", async ({
+  page,
+}) => {
+  const conversations = Array.from({ length: 40 }, (_, index) => ({
+    ...conversation,
+    id: `conversation-${index + 1}`,
+    title: `Conversa de teste ${index + 1}`,
+  }));
+  await mockAdminApi(page, conversation.title, adminProfile, conversations);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+
+  const conversationList = page.locator(".conversation-sidebar");
+  await expect.poll(() =>
+    conversationList.evaluate((list) => list.scrollHeight > list.clientHeight),
+  ).toBe(true);
+  const navigation = page.getByRole("navigation", { name: "Seções" });
+  const before = await navigation.boundingBox();
+  await conversationList.evaluate((list) => {
+    list.scrollTop = list.scrollHeight;
+  });
+  const after = await navigation.boundingBox();
+
+  expect(before).not.toBeNull();
+  expect(after!.y).toBeCloseTo(before!.y, 1);
+  expect(after!.y + after!.height).toBeLessThanOrEqual(720);
+  await expect(
+    navigation.getByRole("button", { name: "Configurações" }),
+  ).toBeInViewport();
 });
 
 test("covers conversation resume, parity panels, sync, and mobile navigation", async ({

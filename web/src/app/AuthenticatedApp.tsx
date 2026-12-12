@@ -202,7 +202,7 @@ export function AuthenticatedApp({
       chat={
         <div
           ref={panelRef}
-          className="authenticated-panel"
+          className={`authenticated-panel${activePanel === "chat" ? " authenticated-panel--chat" : ""}`}
           tabIndex={activePanel === "chat" ? undefined : -1}
           aria-label={copy.ariaLabel}
         >

@@ -59,6 +59,43 @@ async function openChat(page: Page) {
 }
 
 for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+]) {
+  test(`keeps the chat composer visible when messages overflow at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await mockAuthenticatedPage(page);
+    await openChat(page);
+    await page.locator(".message-list__items").evaluate((list) => {
+      for (let index = 0; index < 60; index += 1) {
+        const message = document.createElement("article");
+        message.className = "chat-message";
+        message.textContent = `Mensagem de teste ${index}: ${"conteudo ".repeat(12)}`;
+        list.append(message);
+      }
+    });
+
+    const messageList = page.locator(".message-list");
+    await expect.poll(() =>
+      messageList.evaluate((list) => list.scrollHeight > list.clientHeight),
+    ).toBe(true);
+    await messageList.evaluate((list) => {
+      list.scrollTop = 0;
+    });
+
+    const composer = page.locator(".chat-composer");
+    const composerBounds = await composer.boundingBox();
+    expect(composerBounds).not.toBeNull();
+    expect(composerBounds!.y + composerBounds!.height).toBeLessThanOrEqual(
+      viewport.height,
+    );
+    await expect(page.getByLabel("Pergunte sobre seus dados")).toBeInViewport();
+  });
+}
+
+for (const viewport of [
   { width: 1680, height: 900 },
   { width: 390, height: 844 },
 ]) {

@@ -453,5 +453,6 @@ com metodologia e evidências próprias.
 - [Arquitetura e funcionamento](docs/arquitetura_e_funcionamento.md)
 - [Estratégia de testes](docs/testes.md)
 - [Avaliação de consultas analíticas](docs/avaliacao_consultas.md)
+- [Dados de mercado para testes](docs/carga_dados_mercado.md)
 - [PostgreSQL MCP no VS Code](docs/postgres-mcp.md)
 - Documentação interativa da API: `/docs`, com a API em execução.
