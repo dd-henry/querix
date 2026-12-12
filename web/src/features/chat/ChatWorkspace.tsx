@@ -670,7 +670,7 @@ export function ChatWorkspace({
           onChange={(event) => setPrompt(event.target.value)}
           onKeyDown={handlePromptKeyDown}
           placeholder="Ex.: Quais foram as vendas deste mês?"
-          rows={3}
+          rows={2}
         />
         <button
           type="submit"

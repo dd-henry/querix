@@ -1190,7 +1190,7 @@ select:disabled {
 .chat-composer textarea {
   width: 100%;
   resize: vertical;
-  padding: 0.85rem;
+  padding: 0.65rem;
   border: 1px solid #4b5563;
   border-radius: 0.65rem;
   color: #f9fafb;
