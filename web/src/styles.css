@@ -671,6 +671,36 @@ select:disabled {
   overflow-y: auto;
 }
 
+.message-list,
+.conversation-sidebar {
+  scrollbar-color: #475569 transparent;
+  scrollbar-width: thin;
+}
+
+.message-list::-webkit-scrollbar,
+.conversation-sidebar::-webkit-scrollbar {
+  width: 0.45rem;
+}
+
+.message-list::-webkit-scrollbar-track,
+.conversation-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-list::-webkit-scrollbar-thumb,
+.conversation-sidebar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #475569;
+  background-clip: padding-box;
+}
+
+.message-list::-webkit-scrollbar-thumb:hover,
+.conversation-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+  background-clip: padding-box;
+}
+
 .message-list__items {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
